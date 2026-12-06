@@ -33,6 +33,8 @@ jobs:
                 unset VLC_PREBUILT_CONTRIBS_URL
               fi
               extras/package/win32/build.sh $EXTRA_FLAGS
+              cp /src/win64/vlc-1.0.1-win64.exe /src/win64/Vantage-1.0.1-Santex-win64.exe || true
+              cp /src/win64/vlc-1.0.1-win64.zip /src/win64/Vantage-1.0.1-Santex-win64.zip || true
               chmod -R a+rX /src/win64
             '
 
@@ -41,6 +43,8 @@ jobs:
         with:
           name: vantage-windows-x64
           path: |
+            win64/Vantage-*.exe
+            win64/Vantage-*.zip
             win64/vlc-*.exe
             win64/vlc-*.zip
             win64/vlc-*.7z
