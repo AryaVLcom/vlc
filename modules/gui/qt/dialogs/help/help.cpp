@@ -92,11 +92,13 @@ AboutDialog::AboutDialog( qt_intf_t *_p_intf)
     setWindowModality( Qt::WindowModal );
 
     ui.version->setText(qfu( " " VERSION_MESSAGE ) );
-    ui.title->setText("<html><head/><body><p><span style=\" font-size:26pt; color:#353535;\"> " + qtr( "VLC media player" ) + " </span></p></body></html>");
+    ui.title->setText("<html><head/><body><p><span style=\" font-size:26pt; font-weight:700; color:#F8FAFC;\"> " + qtr( "AryaOS's Vantage" ) + " </span></p></body></html>");
 
-    ui.MainBlabla->setText("<html><head/><body>" +
-    qtr( "<p>VLC media player is a free and open source media player, encoder, and streamer made by the volunteers of the <a href=\"https://www.videolan.org/\"><span style=\" text-decoration: underline; color:#0057ae;\">VideoLAN</span></a> community.</p><p>VLC uses its internal codecs, works on essentially every popular platform, and can read almost all files, CDs, DVDs, network streams, capture cards and other media formats!</p><p><a href=\"https://www.videolan.org/contribute/\"><span style=\" text-decoration: underline; color:#0057ae;\">Help and join us!</span></a>" ) +
-    "</p></body> </html>");
+    ui.MainBlabla->setText("<html><head/><body><div style=\"color:#CBD5E1; font-size:10.5pt; line-height:1.45;\">" +
+    qtr( "<p>Vantage is the advanced media player of AryaOS, built to play your video and music in one place.</p>"
+         "<p>Vantage plays nearly every popular format, from local files, CDs, DVDs and network streams to capture cards, on the platforms you actually use.</p>"
+         "<p>Visit <a href=\"https://aryavl.com/\"><span style=\" text-decoration: none; font-weight:600; color:#00E5FF;\">aryavl.com</span></a></p>" ) +
+    "</div></body> </html>");
 
     const QDate today = QDate::currentDate();
     if( today.month() == 4 && today.day() == 1
@@ -105,40 +107,18 @@ AboutDialog::AboutDialog( qt_intf_t *_p_intf)
 
     ui.update->hide();
 
-    /* GPL License */
-    ui.licensePage->setText( qfu( psz_license ) );
-
-    /* People who helped */
-    ui.creditPage->setText( qfu( psz_thanks ) );
-
     /* People who wrote the software */
     ui.authorsPage->setText( qfu( psz_authors ) );
 
-    ui.licenseButton->setText( "<html><head/><body><p><span style=\" text-decoration: underline; color:#0057ae;\">"+qtr( "License" )+"</span></p></body></html>");
-    ui.licenseButton->installEventFilter( this );
-
-    ui.authorsButton->setText( "<html><head/><body><p><span style=\" text-decoration: underline; color:#0057ae;\">"+qtr( "Authors" )+"</span></p></body></html>");
+    ui.authorsButton->setText( "<html><head/><body><p><span style=\" text-decoration: none; font-weight:600; font-size:11pt; color:#00E5FF;\">"+qtr( "Authors" )+"</span></p></body></html>");
     ui.authorsButton->installEventFilter( this );
 
-    ui.creditsButton->setText( "<html><head/><body><p><span style=\" text-decoration: underline; color:#0057ae;\">"+qtr( "Credits" )+"</span></p></body></html>");
-    ui.creditsButton->installEventFilter( this );
-
     ui.version->installEventFilter( this );
-}
-
-void AboutDialog::showLicense()
-{
-    ui.stackedWidget->setCurrentWidget( ui.licensePage );
 }
 
 void AboutDialog::showAuthors()
 {
     ui.stackedWidget->setCurrentWidget( ui.authorsPage );
-}
-
-void AboutDialog::showCredit()
-{
-    ui.stackedWidget->setCurrentWidget( ui.creditPage );
 }
 
 bool AboutDialog::eventFilter(QObject *obj, QEvent *event)
@@ -160,12 +140,8 @@ bool AboutDialog::eventFilter(QObject *obj, QEvent *event)
             }
             return true;
         }
-        else if( obj == ui.licenseButton )
-            showLicense();
         else if( obj == ui.authorsButton )
             showAuthors();
-        else if( obj == ui.creditsButton )
-            showCredit();
 
         return false;
     }
@@ -421,7 +397,7 @@ UpdateDialog::UpdateDialog( qt_intf_t *_p_intf ) : QVLCFrame( _p_intf )
     ui.updateNotifyButtonBox->addButton( new QPushButton( qtr("&No"), this ),
                                          QDialogButtonBox::RejectRole );
 
-    setWindowTitle( qtr( "VLC media player updates" ) );
+    setWindowTitle( qtr( "Vantage updates" ) );
     setWindowRole( "vlc-update" );
 
     BUTTONACT( recheckButton, &UpdateDialog::checkOrDownload );
@@ -501,7 +477,7 @@ void UpdateDialog::updateUI( )
         ui.stackedWidget->setCurrentWidget( ui.updateNotifyPage );
         int extra = m_model->getExtra();
         QString message = QString(
-                              qtr( "A new version of VLC (%1.%2.%3%4) is available." ) )
+                              qtr( "A new version of Vantage (%1.%2.%3%4) is available." ) )
                               .arg( m_model->getMajor() )
                               .arg( m_model->getMinor() )
                               .arg( m_model->getRevision()  )
@@ -524,7 +500,7 @@ void UpdateDialog::updateUI( )
     {
         ui.stackedWidget->setCurrentWidget( ui.updateDialogPage );
         ui.updateDialogLabel->setText(
-            qtr( "You have the latest version of VLC media player." ) );
+            qtr( "You have the latest version of Vantage." ) );
         break;
     }
     case UpdateModel::CheckFailed:

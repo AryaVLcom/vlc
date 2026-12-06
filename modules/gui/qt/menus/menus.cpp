@@ -552,8 +552,6 @@ void VLCMenuBar::RebuildNavigMenu( qt_intf_t *p_intf, QMenu *menu )
 **/
 void VLCMenuBar::HelpMenu(qt_intf_t *p_intf, QMenu *menu )
 {
-    addDPStaticEntry( menu, qtr( "&Help" ) ,
-        ":/menu/help.svg", &DialogsProvider::helpDialog, "F1" );
 #ifdef UPDATE_CHECK
     addDPStaticEntry( menu, qtr( "Check for &Updates..." ) , "",
                      [ctx = QPointer(p_intf->p_mi)]() {
@@ -564,8 +562,8 @@ void VLCMenuBar::HelpMenu(qt_intf_t *p_intf, QMenu *menu )
             updateModel->checkUpdate(true);
         }
     });
-#endif
     menu->addSeparator();
+#endif
     addDPStaticEntry( menu, qfut( I_MENU_ABOUT ), ":/menu/info.svg",
             &DialogsProvider::aboutDialog, "Shift+F1", QAction::AboutRole );
 }
@@ -855,7 +853,7 @@ QMenu* VLCMenuBar::PopupMenu( qt_intf_t *p_intf, bool show )
 
         menu->addSeparator();
 
-        QMenu* helpmenu = new QMenu( qtr( "Help" ), menu );
+        QMenu* helpmenu = new QMenu( qtr( "About" ), menu );
         HelpMenu( p_intf, helpmenu );
         menu->addMenu( helpmenu );
 

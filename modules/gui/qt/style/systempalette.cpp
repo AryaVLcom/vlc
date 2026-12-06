@@ -591,7 +591,7 @@ void SystemPalette::makeLightPalette()
     {
         C::ColorSet CS = C::ButtonAccent;
         setColor(CS, C::Bg, C::Primary, C::Normal, orange800);
-        setColor(CS, C::Bg, C::Primary, C::Pressed, QColor("#e65609"));  //FIXME not a predef
+        setColor(CS, C::Bg, C::Primary, C::Pressed, QColor("#4E35C9"));
         setColor(CS, C::Bg, C::Primary, C::Disabled, setColorAlpha(Qt::black, 0.2));
 
         setColor(CS, C::Fg, C::Primary, C::Normal, Qt::white);
@@ -721,15 +721,15 @@ void SystemPalette::makeDarkPalette()
         setColor(CS, C::Decoration, C::Separator, C::Normal, darkGrey800);
 
         setColor(CS, C::Decoration, C::Accent, C::Normal, orange500);
-        setColor(CS, C::Fg, C::Link, C::Normal, orange500);
+        setColor(CS, C::Fg, C::Link, C::Normal, orange400);
     }
 
     //window banner & miniplayer
     {
         C::ColorSet CS = C::Window;
-        setColor(CS, C::Bg, C::Primary, C::Normal, Qt::black); //FIXME
-        setColor(CS, C::Bg, C::Secondary, C::Normal, Qt::black);
-        setColor(CS, C::Decoration, C::Border, C::Normal, darkGrey800); //FIXME not a predef
+        setColor(CS, C::Bg, C::Primary, C::Normal, darkGrey200);
+        setColor(CS, C::Bg, C::Secondary, C::Normal, darkGrey400);
+        setColor(CS, C::Decoration, C::Border, C::Normal, darkGrey800);
     }
 
     //badges
@@ -803,7 +803,7 @@ void SystemPalette::makeDarkPalette()
     {
         C::ColorSet CS = C::ButtonAccent;
         setColor(CS, C::Bg, C::Primary, C::Normal, orange500);
-        setColor(CS, C::Bg, C::Primary, C::Pressed, QColor("#e67a30"));  //FIXME not a predef
+        setColor(CS, C::Bg, C::Primary, C::Pressed, QColor("#6246EA"));
         setColor(CS, C::Bg, C::Primary, C::Disabled, setColorAlpha(Qt::white, 0.2));
 
         setColor(CS, C::Fg, C::Primary, C::Normal, Qt::white);
@@ -845,10 +845,10 @@ void SystemPalette::makeDarkPalette()
         setColor(CS, C::Bg, C::Primary, C::Focused, setColorAlpha("#929292", 0.4));
         setColor(CS, C::Bg, C::Primary, C::Hovered, setColorAlpha("#929292", 0.4));
 
-        setColor(CS, C::Fg, C::Primary, C::Normal, orange500);
-        setColor(CS, C::Fg, C::Positive, C::Normal, "#0F7B0F");  //FIXME
-        setColor(CS, C::Fg, C::Neutral, C::Normal, "#9D5D00");  //FIXME
-        setColor(CS, C::Fg, C::Negative, C::Normal, "#C42B1C");  //FIXME
+        setColor(CS, C::Fg, C::Primary, C::Normal, orange400);
+        setColor(CS, C::Fg, C::Positive, C::Normal, "#22C55E");
+        setColor(CS, C::Fg, C::Neutral, C::Normal, "#F59E0B");
+        setColor(CS, C::Fg, C::Negative, C::Normal, "#F43F5E");
     }
 
     //Combo box
@@ -898,16 +898,16 @@ void SystemPalette::makeSystemPalette()
 {
     if (!m_ctx)
     {
-        //can't initialise system palette, fallback to default
-        makeLightPalette();
+        //can't initialise system palette, fallback to Vantage dark obsidian
+        makeDarkPalette();
         return;
     }
 
     auto palette = std::make_unique<ExternalPaletteImpl>(m_ctx, *this);
     if (!palette->init())
     {
-        //can't initialise system palette, fallback to default
-        makeLightPalette();
+        //can't initialise system palette, fallback to Vantage dark obsidian
+        makeDarkPalette();
         return;
     }
 

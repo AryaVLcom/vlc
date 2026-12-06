@@ -309,7 +309,7 @@ void QmlGlobalMenu::popup(QPoint pos)
     submenu = m_menu->addMenu(qtr( "V&iew" ));
     ViewMenu( p_intf, submenu );
 
-    submenu = m_menu->addMenu(qtr( "&Help" ));
+    submenu = m_menu->addMenu(qtr( "&About" ));
     HelpMenu( p_intf, submenu );
 
     m_menu->popup(pos);
@@ -383,7 +383,7 @@ QmlMenuBar::QmlMenuBar(QObject *parent)
     case VIEW:
         return qtr("V&iew");
     case HELP:
-        return qtr("&Help");
+        return qtr("&About");
     }
     vlc_assert_unreachable();
     return "";

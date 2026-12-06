@@ -64,9 +64,7 @@ private:
     Ui::aboutWidget ui;
 
 private slots:
-    void showLicense();
     void showAuthors();
-    void showCredit();
 };
 
 #if defined(UPDATE_CHECK)

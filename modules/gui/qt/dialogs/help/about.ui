@@ -14,40 +14,40 @@
    <string>Dialog</string>
   </property>
   <property name="styleSheet">
-   <string notr="true"> QScrollBar:vertical {
-     border: 1px solid #999999;
-     background: white;
-     width: 12px;
-     margin: 5px 0 5px 2;
+   <string notr="true"> QWidget#aboutWidget {
+     background-color: #0E121B;
+ }
+ QScrollBar:vertical {
+     border: none;
+     background: #161B29;
+     width: 8px;
+     margin: 4px 0 4px 2px;
+     border-radius: 4px;
  }
  QScrollBar::handle:vertical {
-     background: #777777;
-     min-height: 12px;
+     background: #333C57;
+     min-height: 20px;
+     border-radius: 4px;
  }
- QScrollBar::add-line:vertical {
+ QScrollBar::handle:vertical:hover {
+     background: #7C5CFF;
+ }
+ QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
      border: none;
      background: none;
      height: 0px;
-     subcontrol-position: bottom;
-     subcontrol-origin: margin;
  }
-
- QScrollBar::sub-line:vertical {
-     border: none;
-     background: none;
-     height: 0px;
-     subcontrol-position: top;
-     subcontrol-origin: margin;
- }
- QScrollBar::up-arrow:vertical, QScrollBar::down-arrow:vertical {
-     border: none;
-     width: 0px;
-     height: 0px;
-     background: none;
- }
-
+ QScrollBar::up-arrow:vertical, QScrollBar::down-arrow:vertical,
  QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical {
      background: none;
+ }
+ QTextEdit {
+     background-color: #161B29;
+     color: #E2E8F0;
+     border: 1px solid #262E45;
+     border-radius: 10px;
+     padding: 12px;
+     font-size: 11pt;
  }</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
@@ -66,8 +66,8 @@
       </sizepolicy>
      </property>
      <property name="styleSheet">
-      <string notr="true">background-color: rgb(245, 245, 245);
-color:rgb(0,0,0);</string>
+      <string notr="true">background-color: #0E121B;
+color: #E2E8F0;</string>
      </property>
      <layout class="QGridLayout" name="gridLayout">
       <item row="2" column="2" rowspan="4">
@@ -157,34 +157,12 @@ color:rgb(0,0,0);</string>
           </item>
          </layout>
         </widget>
-        <widget class="QTextEdit" name="licensePage">
-         <property name="font">
-          <font>
-           <family>Courier</family>
-           <pointsize>9</pointsize>
-          </font>
-         </property>
-         <property name="frameShadow">
-          <enum>QFrame::Plain</enum>
-         </property>
-         <property name="textInteractionFlags">
-          <set>Qt::TextSelectableByKeyboard|Qt::TextSelectableByMouse</set>
-         </property>
-        </widget>
         <widget class="QTextEdit" name="authorsPage">
          <property name="frameShadow">
           <enum>QFrame::Plain</enum>
          </property>
          <property name="textInteractionFlags">
           <set>Qt::NoTextInteraction</set>
-         </property>
-        </widget>
-        <widget class="QTextEdit" name="creditPage">
-         <property name="frameShadow">
-          <enum>QFrame::Plain</enum>
-         </property>
-         <property name="textInteractionFlags">
-          <set>Qt::LinksAccessibleByKeyboard|Qt::LinksAccessibleByMouse</set>
          </property>
         </widget>
        </widget>
@@ -263,8 +241,9 @@ color:rgb(0,0,0);</string>
          <cursorShape>PointingHandCursor</cursorShape>
         </property>
         <property name="styleSheet">
-         <string notr="true">font: 75 12pt &quot;Sans Serif&quot;;
-margin-bottom: 6px;</string>
+         <string notr="true">font: 600 11pt &quot;Segoe UI&quot;, &quot;Sans Serif&quot;;
+color: #00E5FF;
+margin-bottom: 10px;</string>
         </property>
         <property name="text">
          <string/>
@@ -289,7 +268,9 @@ margin-bottom: 6px;</string>
       </size>
      </property>
      <property name="styleSheet">
-      <string notr="true">background-color: rgb(230, 230, 230);color:rgb(0,0,0);</string>
+      <string notr="true">background-color: #161B29;
+color: #F8FAFC;
+border-top: 1px solid #262E45;</string>
      </property>
      <layout class="QHBoxLayout" name="horizontalLayout_2">
       <property name="margin">
@@ -302,32 +283,6 @@ margin-bottom: 6px;</string>
         </property>
         <property name="styleSheet">
          <string notr="true">padding: 10px</string>
-        </property>
-        <property name="alignment">
-         <set>Qt::AlignCenter</set>
-        </property>
-       </widget>
-      </item>
-      <item>
-       <widget class="QLabel" name="licenseButton">
-        <property name="cursor">
-         <cursorShape>PointingHandCursor</cursorShape>
-        </property>
-        <property name="styleSheet">
-         <string notr="true">padding: 10px</string>
-        </property>
-        <property name="alignment">
-         <set>Qt::AlignCenter</set>
-        </property>
-       </widget>
-      </item>
-      <item>
-       <widget class="QLabel" name="creditsButton">
-        <property name="cursor">
-         <cursorShape>PointingHandCursor</cursorShape>
-        </property>
-        <property name="styleSheet">
-         <string notr="true">padding: 10px;</string>
         </property>
         <property name="alignment">
          <set>Qt::AlignCenter</set>

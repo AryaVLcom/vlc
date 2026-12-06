@@ -15,13 +15,13 @@ BEGIN
   BEGIN
     BLOCK "040904E4"
     BEGIN
-      VALUE "CompanyName", "VideoLAN"
-      VALUE "ProductName", "VLC media player"
+      VALUE "CompanyName", "Arya VL"
+      VALUE "ProductName", "AryaOS's Vantage"
       VALUE "ProductVersion", VERSION_NUMBER_STR
       VALUE "FileVersion", LIBVLC_VERSION_NUMBER_STR
-      VALUE "FileDescription", "VLC media player"
-      VALUE "LegalCopyright", "Copyright \251 @COPYRIGHT_YEARS@ VideoLAN and VLC Authors"
-      VALUE "LegalTrademarks", "VLC media player, VideoLAN and x264 are registered trademarks from VideoLAN"
+      VALUE "FileDescription", "AryaOS's Vantage"
+      VALUE "LegalCopyright", "Copyright \251 @COPYRIGHT_YEARS@ Arya VL"
+      VALUE "LegalTrademarks", "Vantage is a trademark of Arya VL"
     END
   END
   BLOCK "VarFileInfo"
