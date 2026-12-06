@@ -23,7 +23,7 @@ jobs:
             registry.videolan.org/vlc-debian-win64-posix:20261109074440 \
             bash -euxc '
               git config --global --add safe.directory /src
-              export VLC_CONTRIB_SHA="$(extras/ci/get-contrib-sha.sh win64)"
+              export VLC_CONTRIB_SHA="feb817abc85e257adb5cacdbad47a1e41bd43d83"
               export VLC_PREBUILT_CONTRIBS_URL="https://artifacts.videolan.org/vlc/win64/vlc-contrib-x86_64-w64-mingw32-${VLC_CONTRIB_SHA}.tar.zst"
               EXTRA_FLAGS="-a x86_64 -r"
               if extras/ci/check-url.sh "$VLC_PREBUILT_CONTRIBS_URL"; then
