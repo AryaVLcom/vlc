@@ -99,8 +99,8 @@ T.ItemDelegate {
 
     background: Widgets.AnimatedBackground {
         enabled: theme.initialized
-        color: theme.bg.primary
-        border.color: visualFocus ? theme.visualFocus : "transparent"
+        color: control.checked ? "#287C5CFF" : theme.bg.primary
+        border.color: visualFocus ? theme.visualFocus : (control.checked ? "#667C5CFF" : "transparent")
 
         radius: control.radius
 
@@ -110,8 +110,9 @@ T.ItemDelegate {
                 leftMargin: VLCStyle.margin_xxxsmall
                 verticalCenter: parent.verticalCenter
             }
-            implicitHeight: parent.height / 2
+            implicitHeight: parent.height * 0.58
             visible: control.checked
+            color: "#00E5FF"
 
             radius: control.radius / 2
         }

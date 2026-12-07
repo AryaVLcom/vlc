@@ -69,6 +69,21 @@ T.ToolBar {
     background:  Widgets.AcrylicBackground {
         enabled: root.useAcrylic
         tintColor: theme.bg.primary
+
+        // Vantage Prism bottom accent hairline
+        Rectangle {
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.bottom: parent.bottom
+            height: VLCStyle.dp(2, VLCStyle.scale)
+            opacity: 0.75
+            gradient: Gradient {
+                orientation: Gradient.Horizontal
+                GradientStop { position: 0.0; color: "#00E5FF" }
+                GradientStop { position: 0.5; color: "#7C5CFF" }
+                GradientStop { position: 1.0; color: "#FF7A18" }
+            }
+        }
     }
 
     contentItem: Item {
@@ -77,6 +92,48 @@ T.ToolBar {
         implicitWidth: navigationButtons.implicitWidth
                      + playqueueButtonsTop.implicitWidth
                      + VLCStyle.margin_xsmall * 2
+
+        // Centered Vantage Studio Brand Pill
+        Row {
+            anchors.centerIn: parent
+            spacing: VLCStyle.dp(8, VLCStyle.scale)
+            visible: parent.width > VLCStyle.dp(520, VLCStyle.scale)
+
+            Image {
+                source: "qrc:///logo/vlc48.png"
+                sourceSize: Qt.size(VLCStyle.dp(20, VLCStyle.scale), VLCStyle.dp(20, VLCStyle.scale))
+                anchors.verticalCenter: parent.verticalCenter
+                smooth: true
+            }
+
+            Text {
+                text: "VANTAGE"
+                font.pixelSize: VLCStyle.fontSize_normal
+                font.weight: Font.Bold
+                font.letterSpacing: 1.4
+                color: theme.fg.primary
+                anchors.verticalCenter: parent.verticalCenter
+            }
+
+            Rectangle {
+                implicitWidth: chipTxt.implicitWidth + VLCStyle.dp(10, VLCStyle.scale)
+                implicitHeight: chipTxt.implicitHeight + VLCStyle.dp(4, VLCStyle.scale)
+                radius: implicitHeight / 2
+                color: "#2200E5FF"
+                border.color: "#5500E5FF"
+                border.width: 1
+                anchors.verticalCenter: parent.verticalCenter
+
+                Text {
+                    id: chipTxt
+                    anchors.centerIn: parent
+                    text: "SANTEX"
+                    font.pixelSize: VLCStyle.fontSize_xsmall
+                    font.weight: Font.DemiBold
+                    color: "#00E5FF"
+                }
+            }
+        }
 
         Item {
             id: navigationButtons

@@ -29,7 +29,7 @@ T.ProgressBar {
     id: control
 
     readonly property real _hoveredScalingFactor: 1.8
-    property int barHeight: VLCStyle.dp(5, VLCStyle.scale)
+    property int barHeight: VLCStyle.dp(6, VLCStyle.scale)
     readonly property real _scaledBarHeight: control.barHeight * _hoveredScalingFactor
     readonly property real _scaledY: (-control.barHeight / 2) * (control._hoveredScalingFactor - 1)
 
@@ -430,9 +430,14 @@ T.ProgressBar {
             id: progressRect
             width: control.visualPosition * parent.width
             visible: !Player.hasChapters
-            color: theme.fg.primary
             height: control.barHeight
-            radius: control._seekPointsRadius
+            radius: height / 2
+            gradient: Gradient {
+                orientation: Gradient.Horizontal
+                GradientStop { position: 0.0; color: "#00E5FF" }
+                GradientStop { position: 0.58; color: "#7C5CFF" }
+                GradientStop { position: 1.0; color: "#FF7A18" }
+            }
 
             // We use dynamic mutability group because time interpolation
             // may induce rapid change:
